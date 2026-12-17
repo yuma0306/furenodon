@@ -222,8 +222,11 @@
 			padding: calc(var(--calc-sp) * var(--spacing-1));
 		}
 		.modeButton {
-			font-size: calc(var(--calc-sp) * var(--font-size-2));
+			font-size: calc(var(--calc-sp) * var(--font-size-1));
 			padding-inline: calc(var(--calc-sp) * var(--spacing-2));
+		}
+		.actions :global(.button) {
+			font-size: calc(var(--calc-sp) * var(--font-size-1));
 		}
 	}
 </style>

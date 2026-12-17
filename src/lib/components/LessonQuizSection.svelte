@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import Button from '#lib/components/Button.svelte';
 	import InputText from '#lib/components/InputText.svelte';
 	import PhraseDiff from '#lib/components/PhraseDiff.svelte';
@@ -51,7 +52,10 @@
 	const inputPlaceholder = $derived(isEnglishMode ? '英語を入力' : 'タイ語を入力');
 
 	$effect(() => {
-		onUserInputChange(userInput);
+		const value = userInput;
+		untrack(() => {
+			onUserInputChange(value);
+		});
 	});
 </script>
 

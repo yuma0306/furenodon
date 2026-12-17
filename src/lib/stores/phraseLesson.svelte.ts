@@ -74,7 +74,7 @@ export function createPhraseLesson(
 			return;
 		}
 		const { core } = splitLessonTarget(currentPhrase, mode);
-		if (isLessonInputMatch(value, core, mode)) {
+		if (isLessonInputMatch(value, core, mode) && !isCorrect) {
 			results = replaceResultAt(results, currentIndex, { phrase: currentPhrase, correct: true });
 			isCorrect = true;
 		}
