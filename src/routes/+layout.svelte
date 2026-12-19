@@ -2,13 +2,17 @@
 	import '../styles/reset.css';
 	import '../styles/app.css';
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import { siteData } from '#lib/constants/siteData';
+	import { getSiteUrl } from '#lib/functions/supabaseEnv';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import ModalHost from '#lib/components/ModalHost.svelte';
 	import ToastHost from '#lib/components/ToastHost.svelte';
 
 	let { data, children }: { data: { user: unknown }; children: Snippet } = $props();
+
+	const ogImageUrl = $derived(`${getSiteUrl(page.url.origin)}/ogp.png`);
 </script>
 
 <svelte:head>
@@ -23,7 +27,7 @@
 		content="タイ語・英語・日本語のフレーズ学習とタイピング練習アプリ「フレノドン」"
 	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content="/ogp.png" />
+	<meta property="og:image" content={ogImageUrl} />
 </svelte:head>
 
 <div class="wrapper">
