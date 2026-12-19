@@ -260,17 +260,6 @@
 							<ScrollToEdgeButton direction="bottom" />
 						</div>
 						<div class="actions" data-has-view={Boolean(categoryId)}>
-							<Button
-								type="button"
-								variant="button"
-								color="secondary"
-								isFloating={Boolean(categoryId)}
-								marginInline={!categoryId}
-								disabled={isSaving || isDeleting}
-								onclick={() => void handleSave()}
-							>
-								{isSaving ? '保存中...' : saveLabel}
-							</Button>
 							{#if categoryId}
 								<Button
 									variant="a"
@@ -282,6 +271,17 @@
 									学習画面へ
 								</Button>
 							{/if}
+							<Button
+								type="button"
+								variant="button"
+								color="secondary"
+								isFloating={Boolean(categoryId)}
+								marginInline={!categoryId}
+								disabled={isSaving || isDeleting}
+								onclick={() => void handleSave()}
+							>
+								{isSaving ? '保存中...' : saveLabel}
+							</Button>
 						</div>
 					</div>
 				</Stack>
