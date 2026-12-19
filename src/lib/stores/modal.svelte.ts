@@ -7,37 +7,50 @@ export type ModalOptions = {
 	onDisagree?: () => void;
 };
 
-class ModalStore {
-	current = $state<ModalOptions | null>(null);
-	isSubmitting = $state(false);
+export function createModalStore() {
+	let current = $state<ModalOptions | null>(null);
+	let isSubmitting = $state(false);
 
-	open(options: ModalOptions) {
-		this.current = options;
-		this.isSubmitting = false;
+	function open(options: ModalOptions) {
+		current = options;
+		isSubmitting = false;
 	}
 
-	close() {
-		if (this.isSubmitting) return;
-		this.current = null;
+	function close() {
+		if (isSubmitting) return;
+		current = null;
 	}
 
-	async agree() {
-		if (!this.current || this.isSubmitting) return;
-		this.isSubmitting = true;
+	async function agree() {
+		if (!current || isSubmitting) return;
+		isSubmitting = true;
 		try {
-			await this.current.onAgree();
-			this.current = null;
+			await current.onAgree();
+			current = null;
 		} finally {
-			this.isSubmitting = false;
+			isSubmitting = false;
 		}
 	}
 
-	disagree() {
-		if (!this.current || this.isSubmitting) return;
-		const handler = this.current.onDisagree;
-		this.current = null;
+	function disagree() {
+		if (!current || isSubmitting) return;
+		const handler = current.onDisagree;
+		current = null;
 		handler?.();
 	}
+
+	return {
+		get current() {
+			return current;
+		},
+		get isSubmitting() {
+			return isSubmitting;
+		},
+		open,
+		close,
+		agree,
+		disagree
+	};
 }
 
-export const modalStore = new ModalStore();
+export const modalStore = createModalStore();

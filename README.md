@@ -1,54 +1,51 @@
-# sv
+## ディレクトリ構成
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+### `src/lib/components`
 
-## Creating a project
+UI コンポーネントを配置します。SVG アイコンコンポーネントは配下の `Icon/` にまとめています。
 
-If you're seeing this, you've probably already done this step. Congrats!
+### `src/lib/constants`
 
-```sh
-# create a new project
-npx sv create my-app
-```
+パス、文字数・件数などの制限値、音声言語、サイト情報などの定数定義を配置します。
 
-To recreate this project with the same configuration:
+### `src/lib/data`
 
-```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --add prettier eslint sveltekit-adapter="adapter:cloudflare" --no-download-check --install npm /Users/yuma/code/furenodon
-```
+プリセットのフレーズ集などの静的データ（`phrases/`）を配置します。
 
-## Adding features
+### `src/lib/functions`
 
-Add features to your project with `sv add`:
+純粋関数、差分計算、Supabase へのデータ読み書きなどのロジックと、そのユニットテスト（`*.test.ts`）を配置します。
 
-```sh
-npx sv add
-```
+### `src/lib/schemas`
 
-For example, to add Tailwind CSS:
+Zod によるバリデーションスキーマを配置します。
 
-```sh
-npx sv add tailwindcss
-```
+### `src/lib/stores`
 
-## Developing
+Svelte 5 のリアクティブな状態（`$state` / `$derived`）を持つモジュール（`*.svelte.ts`）を配置します。
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### `src/lib/supabase`
 
-```sh
-npm run dev
+Supabase クライアントの初期化や環境変数取得処理を配置します。
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+### `src/lib/types`
 
-## Building
+TypeScript の型定義を配置します。
 
-To create a production version of your app:
+### `src/styles`
 
-```sh
-npm run build
-```
+`reset.css` や `app.css` などのグローバル CSS を配置します。
 
-You can preview the production build with `npm run preview`.
+## npmコマンド
+
+| コマンド              | 内容                                                        |
+| --------------------- | ----------------------------------------------------------- |
+| `npm run dev`         | 開発サーバーを起動（`vite dev`）                            |
+| `npm run build`       | 本番用ビルドを作成（`vite build`）                          |
+| `npm run preview`     | ビルド結果をローカルでプレビュー（`vite preview`）          |
+| `npm run check`       | `svelte-kit sync` と `svelte-check` で型・Svelte 診断を実行 |
+| `npm run check:watch` | `svelte-check` をウォッチモードで実行                       |
+| `npm run lint`        | Prettier と ESLint でフォーマット・リントチェックを実行     |
+| `npm run format`      | Prettier でコードを自動整形                                 |
+| `npm test`            | Vitest でユニットテストを実行（`vitest run`）               |
+| `npm run test:watch`  | Vitest をウォッチモードで実行                               |
