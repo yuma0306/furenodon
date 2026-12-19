@@ -31,41 +31,39 @@
 </script>
 
 <article class="wordCard">
+	<div class="menuWrap" data-open={isOpen}>
+		<button
+			type="button"
+			class="menuButton"
+			aria-label="単語メニュー"
+			aria-expanded={isOpen}
+			onclick={() => onToggleMenu({ type: 'word', id: word.id })}
+		>
+			⋮
+		</button>
+		{#if isOpen}
+			<FieldMenu
+				align="left"
+				canInsert={wordCount < maxWordsPerPhrase}
+				canMoveUp={wordIndex > 0}
+				canMoveDown={wordIndex < wordCount - 1}
+				canRemove={true}
+				onInsertAbove={() => onInsertWord(wordIndex)}
+				onInsertBelow={() => onInsertWord(wordIndex + 1)}
+				onMoveUp={() => onMoveWord(wordIndex, wordIndex - 1)}
+				onMoveDown={() => onMoveWord(wordIndex, wordIndex + 1)}
+				onRemove={() => onRemoveWord(wordIndex)}
+				onClose={onCloseMenu}
+			/>
+		{/if}
+	</div>
 	<Stack variant="div" size={1}>
 		<CategoryTextField
 			id={`word-${word.id}`}
 			inputLabel="タイ語"
 			placeholder="タイ語"
 			bind:value={word.word}
-		>
-			{#snippet labelAction()}
-				<div class="menuWrap">
-					<button
-						type="button"
-						class="menuButton"
-						aria-label="単語メニュー"
-						aria-expanded={isOpen}
-						onclick={() => onToggleMenu({ type: 'word', id: word.id })}
-					>
-						⋮
-					</button>
-					{#if isOpen}
-						<FieldMenu
-							canInsert={wordCount < maxWordsPerPhrase}
-							canMoveUp={wordIndex > 0}
-							canMoveDown={wordIndex < wordCount - 1}
-							canRemove={true}
-							onInsertAbove={() => onInsertWord(wordIndex)}
-							onInsertBelow={() => onInsertWord(wordIndex + 1)}
-							onMoveUp={() => onMoveWord(wordIndex, wordIndex - 1)}
-							onMoveDown={() => onMoveWord(wordIndex, wordIndex + 1)}
-							onRemove={() => onRemoveWord(wordIndex)}
-							onClose={onCloseMenu}
-						/>
-					{/if}
-				</div>
-			{/snippet}
-		</CategoryTextField>
+		/>
 		<CategoryTextField
 			id={`word-english-${word.id}`}
 			inputLabel="英語"
@@ -88,18 +86,34 @@
 		position: relative;
 	}
 	.menuWrap {
-		margin-left: auto;
-		position: relative;
+		position: absolute;
+		top: 0;
+		translate: -50% 0;
+		z-index: var(--z-local);
+		&[data-open='true'] {
+			z-index: var(--z-dropdown);
+		}
 	}
 	.menuButton {
 		align-items: center;
-		background: transparent;
-		color: var(--color-primary);
+		background: var(--color-input-50);
+		border-radius: 100dvw;
+		color: var(--color-input);
 		cursor: pointer;
 		display: inline-flex;
 		font-size: calc(var(--font-size-3) * 1px);
+		height: 24px;
 		justify-content: center;
-		min-height: 32px;
-		min-width: 32px;
+		width: 24px;
+	}
+	@media (min-width: 640px) {
+		.menuWrap {
+			left: calc(var(--spacing-2) * -1px);
+		}
+	}
+	@media (max-width: 639px) {
+		.menuWrap {
+			left: calc(var(--calc-sp) * var(--spacing-2) * -1);
+		}
 	}
 </style>

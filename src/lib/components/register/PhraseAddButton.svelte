@@ -1,4 +1,6 @@
 <script lang="ts">
+	import PlusIcon from '#lib/components/Icon/PlusIcon.svelte';
+
 	let {
 		onclick,
 		position = 'start',
@@ -22,7 +24,9 @@
 	title="追加"
 	{onclick}
 >
-	<span class="icon" data-layer={layer} aria-hidden="true">+</span>
+	<span class="icon" data-layer={layer} aria-hidden="true">
+		<PlusIcon />
+	</span>
 </button>
 
 <style>
@@ -52,9 +56,10 @@
 	}
 
 	.icon {
+		align-items: center;
 		color: var(--color-white);
 		display: flex;
-		font-size: calc(var(--font-size-2) * 1px);
+		justify-content: center;
 		justify-self: center;
 		position: relative;
 		z-index: var(--z-local-raised);

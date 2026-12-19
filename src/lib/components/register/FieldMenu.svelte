@@ -9,7 +9,8 @@
 		onMoveUp,
 		onMoveDown,
 		onRemove,
-		onClose
+		onClose,
+		align = 'right'
 	}: {
 		canInsert: boolean;
 		canMoveUp: boolean;
@@ -21,6 +22,7 @@
 		onMoveDown: () => void;
 		onRemove: () => void;
 		onClose: () => void;
+		align?: 'left' | 'right';
 	} = $props();
 
 	function handle(action: () => void) {
@@ -29,7 +31,7 @@
 	}
 </script>
 
-<div class="fieldMenu" role="menu">
+<div class="fieldMenu" data-align={align} role="menu">
 	<button type="button" disabled={!canInsert} onclick={() => handle(onInsertAbove)}>
 		<span>↑</span>上に追加
 	</button>
@@ -63,6 +65,10 @@
 		right: 0;
 		top: calc(100% + var(--spacing-1) * 1px);
 		z-index: var(--z-dropdown);
+		&[data-align='left'] {
+			left: 0;
+			right: auto;
+		}
 	}
 	.fieldMenu button {
 		align-items: center;
