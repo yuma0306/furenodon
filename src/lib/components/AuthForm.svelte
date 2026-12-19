@@ -6,8 +6,8 @@
 	import Stack from '#lib/components/Stack.svelte';
 	import Typography from '#lib/components/Typography.svelte';
 	import { paths } from '#lib/constants/paths';
-	import { createSupabaseBrowserClient } from '#lib/supabase/browser';
-	import { getSiteUrl } from '#lib/supabase/env';
+	import { createSupabaseBrowserClient } from '#lib/functions/supabaseBrowser';
+	import { getSiteUrl } from '#lib/functions/supabaseEnv';
 
 	let { mode }: { mode: 'login' | 'signup' } = $props();
 

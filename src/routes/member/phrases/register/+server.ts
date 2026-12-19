@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { saveMyCategory } from '#lib/functions/memberCategory/saveMyCategory';
+import { saveMyCategory } from '#lib/functions/saveMyCategory';
 import type { SaveMyCategoryPayload } from '#lib/types/myCategory';
 import type { RequestHandler } from './$types';
 

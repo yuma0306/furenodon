@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { paths } from '#lib/constants/paths';
-import { fetchMyCategoryList } from '#lib/functions/memberCategory/categorySpeechLang';
+import { fetchMyCategoryList } from '#lib/functions/categorySpeechLang';
 import { fetchMyPhraseCategoryView } from '#lib/functions/fetchMyPhraseCategoryView';
 import type { MyPhraseCategorySummary, MyPhraseCategoryView } from '#lib/types/myPhrases';
 

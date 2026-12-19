@@ -1,4 +1,4 @@
-import { diffWords } from '#lib/functions/memberCategory/categoryContentWordDiff';
+import { diffWords } from '#lib/functions/categoryContentWordDiff';
 import { groupWordsByPhraseId } from '#lib/functions/memberCategoryPhrases';
 import type { NormalizedPhrase } from '#lib/schemas/myCategory';
 import type { CategoryContentDiff } from '#lib/types/categoryContentDiff';

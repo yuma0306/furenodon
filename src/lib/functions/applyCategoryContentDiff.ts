@@ -2,11 +2,11 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {
 	insertPhrases,
 	insertWords
-} from '#lib/functions/memberCategory/applyCategoryContentWrites';
+} from '#lib/functions/applyCategoryContentWrites';
 import {
 	updatePhrases,
 	updateWords
-} from '#lib/functions/memberCategory/applyCategoryContentUpdates';
+} from '#lib/functions/applyCategoryContentUpdates';
 import type { CategoryContentDiff } from '#lib/types/categoryContentDiff';
 import type { SimpleActionResult } from '#lib/types/actionResult';
 

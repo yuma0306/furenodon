@@ -1,4 +1,4 @@
-import { fetchMyCategoryList } from '#lib/functions/memberCategory/categorySpeechLang';
+import { fetchMyCategoryList } from '#lib/functions/categorySpeechLang';
 import { requireMemberSession } from '#lib/functions/memberSession';
 import type { PageServerLoad } from './$types';
 

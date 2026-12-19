@@ -1,21 +1,31 @@
 export type ToastVariant = 'success' | 'error';
 
-class ToastStore {
-	message = $state<string | null>(null);
-	variant = $state<ToastVariant>('success');
-	#timer: ReturnType<typeof setTimeout> | null = null;
+export function createToastStore() {
+	let message = $state<string | null>(null);
+	let variant = $state<ToastVariant>('success');
+	let timer: ReturnType<typeof setTimeout> | null = null;
 
-	show(message: string, variant: ToastVariant = 'success') {
-		this.message = message;
-		this.variant = variant;
-		if (this.#timer !== null) {
-			clearTimeout(this.#timer);
+	function show(nextMessage: string, nextVariant: ToastVariant = 'success') {
+		message = nextMessage;
+		variant = nextVariant;
+		if (timer !== null) {
+			clearTimeout(timer);
 		}
-		this.#timer = setTimeout(() => {
-			this.message = null;
-			this.#timer = null;
+		timer = setTimeout(() => {
+			message = null;
+			timer = null;
 		}, 3000);
 	}
+
+	return {
+		get message() {
+			return message;
+		},
+		get variant() {
+			return variant;
+		},
+		show
+	};
 }
 
-export const toastStore = new ToastStore();
+export const toastStore = createToastStore();

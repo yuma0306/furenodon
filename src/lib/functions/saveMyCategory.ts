@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { insertMyCategoryRow } from '#lib/functions/memberCategory/categorySpeechLangPersist';
-import { insertCategoryContent } from '#lib/functions/memberCategory/insertCategoryContent';
+import { insertMyCategoryRow } from '#lib/functions/categorySpeechLangPersist';
+import { insertCategoryContent } from '#lib/functions/insertCategoryContent';
 import { parseSaveMyCategoryInput } from '#lib/schemas/myCategory';
 import type { SaveMyCategoryPayload, SaveMyCategoryResult } from '#lib/types/myCategory';
 
