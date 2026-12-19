@@ -14,7 +14,7 @@ UI コンポーネントを配置します。SVG アイコンコンポーネン�
 
 ### `src/lib/functions`
 
-純粋関数、差分計算、Supabase へのデータ読み書きなどのロジックと、そのユニットテスト（`*.test.ts`）を配置します。
+純粋関数、差分計算、Supabase のクライアント初期化・データ読み書きなどのロジックを配置します。
 
 ### `src/lib/schemas`
 
@@ -23,10 +23,6 @@ Zod によるバリデーションスキーマを配置します。
 ### `src/lib/stores`
 
 Svelte 5 のリアクティブな状態（`$state` / `$derived`）を持つモジュール（`*.svelte.ts`）を配置します。
-
-### `src/lib/supabase`
-
-Supabase クライアントの初期化や環境変数取得処理を配置します。
 
 ### `src/lib/types`
 

@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import type { Handle } from '@sveltejs/kit/hooks';
-import { getSupabaseEnv } from '#lib/supabase/env';
+import { getSupabaseEnv } from '#lib/functions/supabaseEnv';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const { url, key } = getSupabaseEnv();
