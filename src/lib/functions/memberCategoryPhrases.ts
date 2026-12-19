@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { fetchMyCategoryForEdit } from '#lib/functions/memberCategory/categorySpeechLang';
-import { isMissingPhraseNoteColumn } from '#lib/functions/memberCategory/isMissingPhraseNoteColumn';
+import { fetchMyCategoryForEdit } from '#lib/functions/categorySpeechLang';
+import { isMissingPhraseNoteColumn } from '#lib/functions/isMissingPhraseNoteColumn';
 import type { MyPhraseEditRow, MyPhraseRow, MyWordRow } from '#lib/types/database';
 import type { PhraseField } from '#lib/types/myCategoryRegister';
 

@@ -2,12 +2,12 @@
 	import NoteIcon from '#lib/components/Icon/NoteIcon.svelte';
 	import Stack from '#lib/components/Stack.svelte';
 	import Typography from '#lib/components/Typography.svelte';
-	import CategoryTextField from '#lib/components/register/CategoryTextField.svelte';
-	import FieldMenu from '#lib/components/register/FieldMenu.svelte';
-	import PhraseAddButton from '#lib/components/register/PhraseAddButton.svelte';
-	import PhraseAddButtonWrapper from '#lib/components/register/PhraseAddButtonWrapper.svelte';
-	import PhraseNoteModal from '#lib/components/register/PhraseNoteModal.svelte';
-	import WordFieldCard from '#lib/components/register/WordFieldCard.svelte';
+	import CategoryTextField from '#lib/components/CategoryTextField.svelte';
+	import FieldMenu from '#lib/components/FieldMenu.svelte';
+	import PhraseAddButton from '#lib/components/PhraseAddButton.svelte';
+	import PhraseAddButtonWrapper from '#lib/components/PhraseAddButtonWrapper.svelte';
+	import PhraseNoteModal from '#lib/components/PhraseNoteModal.svelte';
+	import WordFieldCard from '#lib/components/WordFieldCard.svelte';
 	import { maxPhrasesPerCategory, maxWordsPerPhrase } from '#lib/constants/myCategoryLimits';
 	import { createWord } from '#lib/functions/fieldFactory';
 	import type { MenuState, PhraseField } from '#lib/types/myCategoryRegister';

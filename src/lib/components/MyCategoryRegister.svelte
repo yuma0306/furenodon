@@ -7,10 +7,10 @@
 	import ScrollToEdgeButton from '#lib/components/ScrollToEdgeButton.svelte';
 	import Stack from '#lib/components/Stack.svelte';
 	import Typography from '#lib/components/Typography.svelte';
-	import CategoryTextField from '#lib/components/register/CategoryTextField.svelte';
-	import PhraseAddButton from '#lib/components/register/PhraseAddButton.svelte';
-	import PhraseAddButtonWrapper from '#lib/components/register/PhraseAddButtonWrapper.svelte';
-	import PhraseFieldCard from '#lib/components/register/PhraseFieldCard.svelte';
+	import CategoryTextField from '#lib/components/CategoryTextField.svelte';
+	import PhraseAddButton from '#lib/components/PhraseAddButton.svelte';
+	import PhraseAddButtonWrapper from '#lib/components/PhraseAddButtonWrapper.svelte';
+	import PhraseFieldCard from '#lib/components/PhraseFieldCard.svelte';
 	import { maxPhrasesPerCategory } from '#lib/constants/myCategoryLimits';
 	import { paths } from '#lib/constants/paths';
 	import { defaultSpeechLang, type SpeechLang } from '#lib/constants/speechLangs';

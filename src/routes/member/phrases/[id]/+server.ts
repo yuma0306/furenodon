@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { deleteMyCategory } from '#lib/functions/memberCategory/deleteMyCategory';
-import { updateMyCategory } from '#lib/functions/memberCategory/updateMyCategory';
+import { deleteMyCategory } from '#lib/functions/deleteMyCategory';
+import { updateMyCategory } from '#lib/functions/updateMyCategory';
 import type { SaveMyCategoryPayload } from '#lib/types/myCategory';
 import type { RequestHandler } from './$types';
 

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { applyCategoryContentDiff } from '#lib/functions/memberCategory/applyCategoryContentDiff';
-import { diffCategoryContent } from '#lib/functions/memberCategory/categoryContentDiff';
-import { updateMyCategoryRow } from '#lib/functions/memberCategory/categorySpeechLangPersist';
+import { applyCategoryContentDiff } from '#lib/functions/applyCategoryContentDiff';
+import { diffCategoryContent } from '#lib/functions/categoryContentDiff';
+import { updateMyCategoryRow } from '#lib/functions/categorySpeechLangPersist';
 import { fetchOwnedCategoryPhrases } from '#lib/functions/memberCategoryPhrases';
 import { parseSaveMyCategoryInput } from '#lib/schemas/myCategory';
 import type { SaveMyCategoryPayload, SaveMyCategoryResult } from '#lib/types/myCategory';

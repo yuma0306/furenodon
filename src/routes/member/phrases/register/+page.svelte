@@ -1,5 +1,5 @@
 <script lang="ts">
-	import MyCategoryRegister from '#lib/components/register/MyCategoryRegister.svelte';
+	import MyCategoryRegister from '#lib/components/MyCategoryRegister.svelte';
 	import { paths } from '#lib/constants/paths';
 	import type { SaveMyCategoryPayload, SaveMyCategoryResult } from '#lib/types/myCategory';
 

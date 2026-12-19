@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { defaultSpeechLang, resolveSpeechLang, type SpeechLang } from '#lib/constants/speechLangs';
-import { isMissingSpeechLangColumn } from '#lib/functions/memberCategory/isMissingSpeechLangColumn';
+import { isMissingSpeechLangColumn } from '#lib/functions/isMissingSpeechLangColumn';
 
 export async function fetchMyCategoryForEdit(
 	supabase: SupabaseClient,

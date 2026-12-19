@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Stack from '#lib/components/Stack.svelte';
-	import CategoryTextField from '#lib/components/register/CategoryTextField.svelte';
-	import FieldMenu from '#lib/components/register/FieldMenu.svelte';
+	import CategoryTextField from '#lib/components/CategoryTextField.svelte';
+	import FieldMenu from '#lib/components/FieldMenu.svelte';
 	import { maxWordsPerPhrase } from '#lib/constants/myCategoryLimits';
 	import type { MenuState, WordField } from '#lib/types/myCategoryRegister';
 

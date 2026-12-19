@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { deleteCategoryPhrasesAndWords } from '#lib/functions/memberCategory/categoryContent';
+import { deleteCategoryPhrasesAndWords } from '#lib/functions/categoryContent';
 import type { SaveMyCategoryResult } from '#lib/types/myCategory';
 
 export async function deleteMyCategory(
