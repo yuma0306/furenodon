@@ -9,7 +9,10 @@
 <header class="header">
 	<Inner>
 		<div class="inner">
-			<a class="logo" href={paths.home}>{siteData.siteName}</a>
+			<a class="logo" href={paths.home}>
+				<img class="logoImage" src="/logo.svg" alt="" width="52" height="52" />
+				<span>{siteData.siteName}</span>
+			</a>
 			<a class="authLink" href={isLoggedIn ? paths.member : paths.login}>
 				{isLoggedIn ? 'マイページ' : 'ログイン'}
 			</a>
@@ -28,9 +31,19 @@
 		justify-content: space-between;
 	}
 	.logo {
+		align-items: center;
 		color: var(--color-white);
+		display: inline-flex;
 		font-weight: 700;
 		text-decoration: none;
+	}
+	.logo span {
+		color: inherit;
+	}
+	.logoImage {
+		background-color: var(--color-white);
+		display: block;
+		flex-shrink: 0;
 	}
 	.authLink {
 		border: 1px solid var(--color-white);
@@ -51,6 +64,13 @@
 		}
 		.logo {
 			font-size: calc(var(--font-size-3) * 1px);
+			gap: calc(var(--spacing-1) * 1px);
+		}
+		.logoImage {
+			border-radius: calc(var(--border-radius) * 1px);
+			height: 52px;
+			padding: 4px;
+			width: 52px;
 		}
 		.authLink {
 			border-radius: calc(var(--border-radius) * 1px);
@@ -68,6 +88,13 @@
 		}
 		.logo {
 			font-size: calc(var(--calc-sp) * var(--font-size-3));
+			gap: calc(var(--calc-sp) * var(--spacing-1));
+		}
+		.logoImage {
+			border-radius: calc(var(--calc-sp) * var(--border-radius));
+			height: calc(var(--calc-sp) * 44);
+			padding: calc(var(--calc-sp) * 4);
+			width: calc(var(--calc-sp) * 44);
 		}
 		.authLink {
 			border-radius: calc(var(--calc-sp) * var(--border-radius));
